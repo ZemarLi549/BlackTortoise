@@ -1,0 +1,33 @@
+.hero-kicker {
+  font-size: 22rpx;
+  color: #aa9168;
+  letter-spacing: 4rpx;
+}
+
+.strategy-name,
+.signal-name {
+  font-size: 30rpx;
+  color: #f5dcaa;
+}
+
+.signal-item {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid rgba(228, 190, 120, 0.14);
+}
+
+.signal-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.signal-action {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.rule-line {
+  margin-top: 12rpx;
+  color: #ceb385;
+  font-size: 24rpx;
+  line-height: 1.7;
+}

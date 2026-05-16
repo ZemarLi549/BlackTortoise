@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/signals/signals",
+    "pages/news/news",
+    "pages/strategy/strategy"
+  ],
+  "window": {
+    "navigationBarTitleText": "BlackTortoise",
+    "navigationBarBackgroundColor": "#16110d",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0d0a08"
+  },
+  "tabBar": {
+    "color": "#8d7651",
+    "selectedColor": "#f1d2a0",
+    "backgroundColor": "#17110d",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "总览"
+      },
+      {
+        "pagePath": "pages/signals/signals",
+        "text": "信号榜"
+      },
+      {
+        "pagePath": "pages/news/news",
+        "text": "新闻冲击"
+      },
+      {
+        "pagePath": "pages/strategy/strategy",
+        "text": "策略研究"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

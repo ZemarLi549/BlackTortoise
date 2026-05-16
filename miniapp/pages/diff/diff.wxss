@@ -1,0 +1,16 @@
+.repo-path {
+  word-break: break-all;
+}
+
+.diff-scroll {
+  max-height: 980rpx;
+}
+
+.diff-text {
+  font-family: "Consolas", "Courier New", monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: #f2dfb5;
+  line-height: 1.5;
+  font-size: 24rpx;
+}

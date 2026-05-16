@@ -1,0 +1,24 @@
+<view class="page-wrap">
+  <view class="card">
+    <view class="title">文件差异</view>
+    <view class="subtitle repo-path">{{path}}</view>
+    <view class="row mt-12">
+      <text class="pill">{{staged ? "暂存区" : "工作区"}}</text>
+      <text class="subtitle">{{loading ? "加载中..." : (demoMode ? "演示数据" : "完成")}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{tooLarge}}">
+    <view class="subtitle">diff 内容较大，已做截断显示。</view>
+  </view>
+
+  <view class="card" wx:if="{{errorMessage}}">
+    <view class="subtitle">{{errorMessage}}</view>
+  </view>
+
+  <view class="card" wx:if="{{!errorMessage}}">
+    <scroll-view scroll-y class="diff-scroll">
+      <text class="diff-text">{{patch || "(空 diff，可能是未跟踪文件或无变更)"}}</text>
+    </scroll-view>
+  </view>
+</view>

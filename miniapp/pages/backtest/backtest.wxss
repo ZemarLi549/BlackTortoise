@@ -1,0 +1,18 @@
+.metric-grid {
+  display: flex;
+  gap: 14rpx;
+}
+
+.metric-item {
+  flex: 1;
+  padding: 18rpx;
+  border-radius: 16rpx;
+  background: rgba(15, 18, 15, 0.36);
+  border: 1rpx solid rgba(214, 177, 112, 0.12);
+}
+
+.metric-value {
+  color: #f2dfb5;
+  font-size: 32rpx;
+  font-weight: 600;
+}

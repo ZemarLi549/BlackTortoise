@@ -1,0 +1,47 @@
+<view class="page-wrap">
+  <view class="hero-card">
+    <view class="title">信号榜</view>
+    <view class="subtitle">用统一打分框架筛 A 股和 BTC，不给空泛观点，只给可执行候选。</view>
+    <view class="row mt-20">
+      <text class="pill {{demoMode ? '' : 'active'}}">{{demoMode ? "演示数据" : "实时信号"}}</text>
+      <text class="muted">{{loading ? "重排中..." : "优先看高分但不过度迷信高分"}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="filter-row">
+      <view
+        wx:for="{{filters}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        bindtap="switchFilter"
+        class="pill {{currentFilter === item.value ? 'active' : ''}}"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view class="card signal-card" wx:for="{{signals}}" wx:key="symbol">
+    <view class="row">
+      <view>
+        <view class="signal-name">{{item.name}}</view>
+        <view class="subtitle mt-8">{{item.symbol}} · {{item.market}}</view>
+      </view>
+      <view class="score-wrap">
+        <view class="{{item.actionClassName}} score-value">{{item.score}}</view>
+        <view class="muted">score</view>
+      </view>
+    </view>
+    <view class="row mt-16">
+      <text class="pill">{{item.actionLabel}}</text>
+      <text class="muted">置信度 {{item.confidence}}</text>
+    </view>
+    <view class="metrics mt-16">
+      <view>风险 {{item.risk_level}}</view>
+      <view>止损 {{item.stop_loss_pct}}%</view>
+      <view>止盈 {{item.take_profit_pct}}%</view>
+    </view>
+    <view class="subtitle mt-16" wx:for="{{item.reasons}}" wx:key="*this">{{index + 1}}. {{item}}</view>
+  </view>
+</view>

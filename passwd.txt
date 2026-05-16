@@ -1,0 +1,32 @@
+[Redis]
+Address = "192.168.32.128:6379"
+Password = "piceloveredis"
+
+[postgres]
+Address = "192.168.32.128:5432"
+Username: "postgres"
+Password = "lzx666666"
+
+
+[kafka]
+Address = "192.168.32.128:909
+无密码
+
+minio:
+	image: minio/minio
+	container_name: minio
+	ports:
+	  - "9000:9000"
+	  - "9090:9090"
+	environment:
+	  - MINIO_ACCESS_KEY=ruoyi
+	  - MINIO_SECRET_KEY=ruoyi123
+
+image: mysql:8.0.33
+    container_name: ruoyi-ai-mysql
+    restart: always
+    ports:
+      - "23306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ruoyi-ai-agent

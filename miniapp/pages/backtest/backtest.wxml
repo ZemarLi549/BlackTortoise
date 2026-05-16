@@ -1,0 +1,29 @@
+<view class="page-wrap">
+  <view class="card">
+    <view class="title">策略回测</view>
+    <view class="subtitle">{{loading ? "计算中..." : (demoMode ? "演示结果" : "实时结果")}}</view>
+    <view class="subtitle mt-12" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+  </view>
+
+  <view class="card" wx:for="{{results}}" wx:key="symbol">
+    <view class="row">
+      <text>{{item.title}}</text>
+      <text class="pill">{{item.symbol}}</text>
+    </view>
+    <view class="metric-grid mt-16">
+      <view class="metric-item">
+        <view class="muted">年化收益</view>
+        <view class="metric-value rise mt-12">{{item.annualReturn}}</view>
+      </view>
+      <view class="metric-item">
+        <view class="muted">最大回撤</view>
+        <view class="metric-value fall mt-12">{{item.maxDrawdown}}</view>
+      </view>
+      <view class="metric-item">
+        <view class="muted">夏普</view>
+        <view class="metric-value mt-12">{{item.sharpe}}</view>
+      </view>
+    </view>
+    <view class="subtitle mt-16">{{item.notes}}</view>
+  </view>
+</view>

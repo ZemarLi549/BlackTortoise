@@ -1,0 +1,46 @@
+<view class="page-wrap">
+  <view class="hero-card">
+    <view class="title">新闻冲击</view>
+    <view class="subtitle">快讯不是看热闹，是用来判断当前信号该不该执行。</view>
+    <view class="row mt-20">
+      <text class="pill {{demoMode ? '' : 'active'}}">{{demoMode ? "演示快讯" : "新闻流"}}</text>
+      <text class="muted">{{loading ? "拆解中..." : "点选任一新闻可看冲击评分"}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="filter-row">
+      <view
+        wx:for="{{filters}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        bindtap="switchFilter"
+        class="pill {{currentFilter === item.value ? 'active' : ''}}"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{selectedImpact}}">
+    <view class="section-head">
+      <text class="section-title">冲击评分</text>
+      <text class="pill active">{{selectedImpact.level}}</text>
+    </view>
+    <view class="impact-score {{selectedImpact.actionClassName}}">{{selectedImpact.impact_score}}</view>
+    <view class="subtitle mt-12">{{selectedImpact.symbol}} · 建议偏向 {{selectedImpact.action_bias}}</view>
+    <view class="subtitle mt-16" wx:for="{{selectedImpact.key_points}}" wx:key="*this">{{index + 1}}. {{item}}</view>
+  </view>
+
+  <view class="card news-card" wx:for="{{feed}}" wx:key="id" data-index="{{index}}" bindtap="analyzeItem">
+    <view class="row">
+      <text class="pill">{{item.marketLabel}}</text>
+      <text class="muted">{{item.source}}</text>
+    </view>
+    <view class="news-title mt-16">{{item.title}}</view>
+    <view class="subtitle mt-12">{{item.summary}}</view>
+    <view class="tags mt-16">
+      <text class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "desc": "BlackTortoise miniapp sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

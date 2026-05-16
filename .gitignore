@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Env
+.env
+backend/.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Go build cache and binaries (local)
+research/quant_materials_go/crawler/.cache/
+research/quant_materials_go/crawler/.gocache/
+research/quant_materials_go/crawler/*.exe
+backend-go/.gocache/
+backend-go/.gocache/

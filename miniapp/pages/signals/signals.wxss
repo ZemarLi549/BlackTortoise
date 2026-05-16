@@ -1,0 +1,31 @@
+.filter-row {
+  display: flex;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.signal-card {
+  padding-bottom: 20rpx;
+}
+
+.signal-name {
+  font-size: 30rpx;
+  color: #f2daad;
+}
+
+.score-wrap {
+  text-align: right;
+}
+
+.score-value {
+  font-size: 38rpx;
+  font-weight: 600;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx;
+  color: #ccb183;
+  font-size: 24rpx;
+}

@@ -1,0 +1,86 @@
+<view class="page-wrap">
+  <view class="hero-card">
+    <view class="hero-kicker">A股 / OKX BTC 量化研判台</view>
+    <view class="title">玄武盘</view>
+    <view class="subtitle">{{quote}}</view>
+    <view class="row mt-20">
+      <text class="pill {{demoMode ? '' : 'active'}}">{{demoMode ? "离线演示" : "实时接口"}}</text>
+      <text class="muted">{{loading ? "推演中..." : "今日开盘气候已成盘"}}</text>
+    </view>
+    <view class="link-row mt-24">
+      <view class="link-btn" bindtap="openSignals">看信号榜</view>
+      <view class="link-btn" bindtap="openNews">看新闻局</view>
+      <view class="link-btn" bindtap="openStrategy">看策略炉</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-head">
+      <text class="section-title">接口香炉</text>
+      <text class="muted">{{errorMessage || "支持切换本地后端地址"}}</text>
+    </view>
+    <input class="input-box" value="{{apiBaseUrl}}" bindinput="onApiBaseUrlInput" confirm-type="done" />
+    <view class="link-row mt-16">
+      <view class="link-btn" bindtap="saveApiBaseUrl">保存地址</view>
+      <view class="link-btn" bindtap="resetApiBaseUrl">恢复默认</view>
+      <view class="link-btn" bindtap="loadDashboard">重新推演</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{overview}}">
+    <view class="section-head">
+      <text class="section-title">天象总览</text>
+      <text class="muted">先看大势，再定个股和比特币</text>
+    </view>
+    <view class="grid">
+      <view class="stat-card" wx:for="{{overview.ashares}}" wx:key="symbol">
+        <view class="stat-name">{{item.name}}</view>
+        <view class="stat-price">{{item.last_price}}</view>
+        <view class="stat-meta {{item.changeClassName}}">{{item.change_pct}}%</view>
+      </view>
+      <view class="stat-card" wx:for="{{overview.crypto}}" wx:key="symbol">
+        <view class="stat-name">{{item.name}}</view>
+        <view class="stat-price">{{item.last_price}}</view>
+        <view class="stat-meta {{item.changeClassName}}">{{item.change_pct}}%</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{research}}">
+    <view class="section-head">
+      <text class="section-title">今日主策略</text>
+      <text class="pill active">P0</text>
+    </view>
+    <view class="strategy-name">{{research.selected_name}}</view>
+    <view class="subtitle mt-12">{{research.thesis}}</view>
+  </view>
+
+  <view class="card" wx:if="{{hotSignals.length}}">
+    <view class="section-head">
+      <text class="section-title">候选靶标</text>
+      <text class="muted">按综合得分排序</text>
+    </view>
+    <view class="signal-item" wx:for="{{hotSignals}}" wx:key="symbol">
+      <view class="row">
+        <view>
+          <view class="signal-name">{{item.name}}</view>
+          <view class="subtitle mt-8">{{item.symbol}} · {{item.market}}</view>
+        </view>
+        <view class="{{item.actionClassName}} signal-action">{{item.score}}</view>
+      </view>
+      <view class="row mt-12">
+        <text class="pill">{{item.action}}</text>
+        <text class="muted">置信度 {{item.confidence}}</text>
+      </view>
+      <view class="subtitle mt-12">{{item.reasons[0]}}</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{overview}}">
+    <view class="section-head">
+      <text class="section-title">玄武戒律</text>
+      <text class="muted">不要逆天象重仓</text>
+    </view>
+    <view class="rule-line" wx:for="{{overview.focus}}" wx:key="*this">{{index + 1}}. {{item}}</view>
+  </view>
+</view>

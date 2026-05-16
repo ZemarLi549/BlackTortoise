@@ -1,0 +1,25 @@
+.filter-row {
+  display: flex;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.impact-score {
+  font-size: 54rpx;
+  font-weight: 600;
+}
+
+.news-card {
+  padding-bottom: 24rpx;
+}
+
+.news-title {
+  font-size: 30rpx;
+  line-height: 1.5;
+  color: #f3dcaf;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+}

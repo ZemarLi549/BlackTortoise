@@ -1,0 +1,90 @@
+<view class="page-wrap">
+  <view class="card">
+    <view class="title">{{repoName}}</view>
+    <view class="subtitle repo-path">{{repoPath}}</view>
+    <view class="row mt-16">
+      <text class="subtitle">{{loading ? "刷新中..." : (demoMode ? "离线演示" : "就绪")}}</text>
+      <view class="pill" bindtap="refreshAll">刷新</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{status}}">
+    <view class="row">
+      <text>当前分支</text>
+      <text class="pill">{{status.current_branch}}</text>
+    </view>
+    <view class="row mt-16">
+      <text class="muted">领先 {{status.ahead}}</text>
+      <text class="muted">落后 {{status.behind}}</text>
+    </view>
+    <view class="row mt-12">
+      <text class="muted">已暂存 {{status.staged_count}}</text>
+      <text class="muted">未暂存 {{status.unstaged_count}}</text>
+      <text class="muted">未跟踪 {{status.untracked_count}}</text>
+    </view>
+    <view class="scan-btn mt-16" bindtap="pullLatest">执行 pull</view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="subtitle">文件变更</text>
+      <text class="muted">{{files.length}} 个</text>
+    </view>
+    <view class="file-list">
+      <view class="file-item" wx:for="{{files}}" wx:key="path" data-path="{{item.path}}" data-staged="{{item.staged}}" bindtap="openDiff">
+        <view class="row">
+          <text class="pill">{{item.code}}</text>
+          <text class="muted">{{item.staged ? "已暂存" : "工作区"}}</text>
+        </view>
+        <view class="mt-12 repo-path">{{item.path}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="subtitle">本地分支</text>
+      <text class="muted">{{branches.length}} 个</text>
+    </view>
+    <view class="branch-list">
+      <view
+        class="branch-item"
+        wx:for="{{branches}}"
+        wx:key="name"
+        data-branch="{{item.name}}"
+        data-current="{{item.is_current}}"
+        bindtap="checkoutBranch"
+      >
+        <view class="row">
+          <text>{{item.name}}</text>
+          <text class="{{item.is_current ? 'rise' : 'muted'}}">{{item.is_current ? "当前" : "切换"}}</text>
+        </view>
+        <view class="row mt-12">
+          <text class="muted">{{item.upstream || "无上游"}}</text>
+          <text class="muted">↑{{item.ahead}} ↓{{item.behind}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="subtitle">最近提交</text>
+      <text class="muted">{{commits.length}} 条</text>
+    </view>
+    <view class="commit-list">
+      <view class="commit-item" wx:for="{{commits}}" wx:key="commit_hash">
+        <view class="row">
+          <text class="pill">{{item.short_hash}}</text>
+          <text class="muted">{{item.author}}</text>
+        </view>
+        <view class="commit-subject mt-12">{{item.subject}}</view>
+        <view class="subtitle mt-12">{{item.committed_at}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{errorMessage}}">
+    <view class="subtitle">{{errorMessage}}</view>
+  </view>
+</view>

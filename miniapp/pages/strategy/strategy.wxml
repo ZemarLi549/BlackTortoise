@@ -1,0 +1,165 @@
+<view class="page-wrap">
+  <view class="hero-card">
+    <view class="title">策略研究</view>
+    <view class="subtitle">先找最稳的主策略，再扩展更激进的副策略，不做一堆看上去很强但不能落地的花架子。</view>
+    <view class="row mt-20">
+      <text class="pill {{demoMode ? '' : 'active'}}">{{demoMode ? "离线研究" : "研究接口"}}</text>
+      <text class="muted">{{loading ? "推导中..." : "主策略与公众号解析在此合流"}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{research}}">
+    <view class="section-head">
+      <text class="section-title">主策略结论</text>
+      <text class="pill active">{{research.selected_code}}</text>
+    </view>
+    <view class="strategy-name">{{research.selected_name}}</view>
+    <view class="subtitle mt-12">{{research.thesis}}</view>
+    <view class="subtitle mt-16" wx:for="{{research.implementation_order}}" wx:key="*this">{{index + 1}}. {{item}}</view>
+  </view>
+
+  <view class="card" wx:if="{{presets.length}}">
+    <view class="section-head">
+      <text class="section-title">预置策略选股 / 选币</text>
+      <text class="muted">直接用预定义框架筛候选</text>
+    </view>
+    <view class="tags">
+      <text
+        class="tag {{selectedPresetCode === item.code ? 'tag-active' : ''}}"
+        wx:for="{{presets}}"
+        wx:key="code"
+        data-code="{{item.code}}"
+        bindtap="selectPreset"
+      >
+        {{item.name}}
+      </text>
+    </view>
+    <view class="candidate-item" wx:for="{{presetSignals}}" wx:key="symbol">
+      <view class="row">
+        <view class="candidate-name">{{item.name}}</view>
+        <text class="{{item.actionClassName}}">{{item.score}}</text>
+      </view>
+      <view class="subtitle mt-12">{{item.symbol}} · {{item.market}} · 风险 {{item.risk_level}}</view>
+      <view class="subtitle mt-12">止损 {{item.stop_loss_pct}}% · 止盈 {{item.take_profit_pct}}%</view>
+      <view class="subtitle mt-12">{{item.reasons[0]}}</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{backtest}}">
+    <view class="section-head">
+      <text class="section-title">样例回测</text>
+      <text class="muted">{{backtest.symbol}}</text>
+    </view>
+    <view class="grid">
+      <view class="stat-card">
+        <view class="stat-name">年化收益</view>
+        <view class="stat-price">{{backtest.annual_return}}</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-name">最大回撤</view>
+        <view class="stat-price">{{backtest.max_drawdown}}</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-name">Sharpe</view>
+        <view class="stat-price">{{backtest.sharpe}}</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-name">交易次数</view>
+        <view class="stat-price">{{backtest.trades}}</view>
+      </view>
+    </view>
+    <view class="subtitle mt-16">{{backtest.notes}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-head">
+      <text class="section-title">自定义策略</text>
+      <text class="muted">参数化组合，不要求写代码</text>
+    </view>
+    <input class="input-box" value="{{customForm.name}}" data-field="name" bindinput="onCustomInput" placeholder="策略名称" />
+    <view class="tags mt-16">
+      <text class="tag {{customForm.market === 'all' ? 'tag-active' : ''}}" data-market="all" bindtap="selectCustomMarket">全市场</text>
+      <text class="tag {{customForm.market === 'ashare' ? 'tag-active' : ''}}" data-market="ashare" bindtap="selectCustomMarket">A股</text>
+      <text class="tag {{customForm.market === 'okx' ? 'tag-active' : ''}}" data-market="okx" bindtap="selectCustomMarket">BTC</text>
+    </view>
+    <view class="form-grid mt-16">
+      <view class="form-item">
+        <view class="muted">趋势权重</view>
+        <input class="input-box mt-12" value="{{customForm.trendWeight}}" data-field="trendWeight" bindinput="onCustomInput" />
+      </view>
+      <view class="form-item">
+        <view class="muted">新闻权重</view>
+        <input class="input-box mt-12" value="{{customForm.newsWeight}}" data-field="newsWeight" bindinput="onCustomInput" />
+      </view>
+      <view class="form-item">
+        <view class="muted">波动率约束</view>
+        <input class="input-box mt-12" value="{{customForm.volatilityWeight}}" data-field="volatilityWeight" bindinput="onCustomInput" />
+      </view>
+      <view class="form-item">
+        <view class="muted">返回数量</view>
+        <input class="input-box mt-12" value="{{customForm.limit}}" data-field="limit" bindinput="onCustomInput" />
+      </view>
+    </view>
+    <view class="link-row mt-16">
+      <view class="link-btn" bindtap="onToggleNewsFilter">
+        {{customForm.useNewsFilter ? "关闭新闻过滤" : "开启新闻过滤"}}
+      </view>
+      <view class="link-btn" bindtap="runCustomPreview">运行自定义预览</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{customPreview}}">
+    <view class="section-head">
+      <text class="section-title">自定义策略结果</text>
+      <text class="pill active">{{customPreview.strategy_name}}</text>
+    </view>
+    <view class="subtitle mt-12" wx:for="{{customPreview.summary}}" wx:key="*this">{{index + 1}}. {{item}}</view>
+    <view class="candidate-item" wx:for="{{customPreview.items}}" wx:key="symbol">
+      <view class="row">
+        <view class="candidate-name">{{item.name}}</view>
+        <text class="{{item.actionClassName}}">{{item.score}}</text>
+      </view>
+      <view class="subtitle mt-12">{{item.symbol}} · {{item.market}} · {{item.action}}</view>
+      <view class="subtitle mt-12">{{item.reasons[0]}}</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{research}}">
+    <view class="section-head">
+      <text class="section-title">候选池</text>
+      <text class="muted">先稳，再猛</text>
+    </view>
+    <view class="candidate-item" wx:for="{{research.candidates}}" wx:key="code">
+      <view class="row">
+        <view class="candidate-name">{{item.name}}</view>
+        <text class="pill">{{item.code}}</text>
+      </view>
+      <view class="subtitle mt-12">{{item.summary}}</view>
+      <view class="subtitle mt-12">适配：{{item.fitMarketsText}}</view>
+      <view class="subtitle mt-12">证据：{{item.evidence}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-head">
+      <text class="section-title">公众号文章炼丹</text>
+      <text class="muted">先贴正文，再做结构化解析</text>
+    </view>
+    <textarea class="textarea-box" value="{{articleText}}" bindinput="onArticleInput" />
+    <view class="full-btn mt-16" bindtap="parseArticle">解析文章</view>
+  </view>
+
+  <view class="card" wx:if="{{parseResult}}">
+    <view class="section-head">
+      <text class="section-title">解析结果</text>
+      <text class="pill active">{{parseResult.sentiment_hint}}</text>
+    </view>
+    <view class="strategy-name">{{parseResult.title}}</view>
+    <view class="subtitle mt-12">{{parseResult.author}}</view>
+    <view class="subtitle mt-12">{{parseResult.excerpt}}</view>
+    <view class="tags mt-16">
+      <text class="tag" wx:for="{{parseResult.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="subtitle mt-16">映射标的：{{parseResult.symbolsText}}</view>
+  </view>
+</view>

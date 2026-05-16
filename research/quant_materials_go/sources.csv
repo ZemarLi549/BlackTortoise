@@ -1,0 +1,10 @@
+title,market,strategy_type,reported_signal,priority,url
+Time Series Momentum,Joint(A股/BTC),Trend,"经典时间序列动量框架，高可迁移",P0,https://www.sciencedirect.com/science/article/pii/S0304405X11002613
+The Missing Link in the Return Continuation Puzzle,China A-share,Momentum,"摘要显示月度净收益约1%+量级",P0,https://www.sciencedirect.com/science/article/abs/pii/S0378426625000044
+Dynamic Cryptocurrency Carry Trade,BTC/Crypto,Carry,"样本期报告年化收益约43.4%",P0,https://www.mdpi.com/1911-8074/17/10/462
+The Common Risk Factors in Cryptocurrency,BTC/Crypto,Multi-factor,"建立加密因子解释框架",P1,https://www.nber.org/papers/w22358
+Liquidation Risk and Returns in Cryptocurrency,BTC/Crypto,Risk filter,"清算风险可用于过滤高风险时段",P1,https://www.nber.org/papers/w30511
+101 Formulaic Alphas,A股/BTC,Feature engineering,"可程序化因子库",P1,https://arxiv.org/abs/1601.00991
+OKX API v5 Documentation,BTC/OKX,Data Access,"官方权威接口文档",P0,https://www.okx.com/docs-v5/en/
+Tushare Pro Documentation,A-share,Data Access,"A股常用数据接口",P0,https://tushare.pro/document/2
+AkShare Documentation,A-share,Data Access,"开源数据接口补充",P1,https://akshare.akfamily.xyz/
